@@ -38,16 +38,16 @@ export function HomeHero() {
             <p className="eyebrow flex-wrap gap-y-1">
               Creative &amp; performance marketing <span className="whitespace-nowrap">· {company.country}</span>
             </p>
-
+            {/* Explicit breaks keep the headline four lines tall before and after Syne loads (no layout shift). */}
             <h1
               id="hero-title"
               className="mt-6 font-display text-[clamp(2.3rem,13.4vw_-_0.45rem,5.25rem)] font-extrabold leading-[0.98] tracking-[-0.035em] text-white lg:text-[clamp(3rem,6vw_-_0.5rem,5.25rem)]"
             >
-              We Flip{" "}
+              We Flip <br />
               <span className="relative inline-block text-transparent [-webkit-text-stroke:1.5px_rgba(255,255,255,0.85)]">
                 Attention
-              </span>{" "}
-              into <span className="text-lime-gradient is-animated">Action</span>
+              </span> <br />
+              into <br /> <span className="text-lime-gradient is-animated">Action</span>
             </h1>
 
             <p className="mt-6 flex items-center gap-4 font-display text-xl font-bold text-lime sm:text-2xl">
