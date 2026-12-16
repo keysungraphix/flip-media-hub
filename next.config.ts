@@ -16,6 +16,8 @@ const securityHeaders = [
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), browsing-topics=()" },
 ];
+// Next.js lets CDNs keep pages for a year, but each deploy deletes the scripts older pages load.
+const pageCache = [{ key: "Cache-Control", value: "public, max-age=0, s-maxage=60, must-revalidate" }];
 const llmsTxtLink = { key: "Link", value: '</llms.txt>; rel="describedby"; type="text/plain"' };
 
 const nextConfig: NextConfig = {
@@ -51,7 +53,7 @@ const nextConfig: NextConfig = {
     ? {}
     : {
         async headers() {
-          return [{ source: "/:path*", headers: [...securityHeaders, llmsTxtLink] }];
+          return [{ source: "/:path*", headers: [...securityHeaders, llmsTxtLink] }, { source: "/((?!_next/|api/)[^.]*)", headers: pageCache }, { source: "/:file(robots\\.txt|llms\\.txt)", headers: pageCache }];
         },
       // One public address: send theflipmediahub.com to www.theflipmediahub.com.
       redirects: async () => [{ source: "/:path*", has: [{ type: "host" as const, value: "theflipmediahub.com" }], destination: "https://www.theflipmediahub.com/:path*", permanent: true }],
