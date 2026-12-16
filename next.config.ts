@@ -16,6 +16,7 @@ const securityHeaders = [
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), browsing-topics=()" },
 ];
+const llmsTxtLink = { key: "Link", value: '</llms.txt>; rel="describedby"; type="text/plain"' };
 
 const nextConfig: NextConfig = {
   // Cache Components / Partial Prefetching are not supported by static export, and every
@@ -50,8 +51,10 @@ const nextConfig: NextConfig = {
     ? {}
     : {
         async headers() {
-          return [{ source: "/:path*", headers: securityHeaders }];
+          return [{ source: "/:path*", headers: [...securityHeaders, llmsTxtLink] }];
         },
+      // One public address: send theflipmediahub.com to www.theflipmediahub.com.
+      redirects: async () => [{ source: "/:path*", has: [{ type: "host" as const, value: "theflipmediahub.com" }], destination: "https://www.theflipmediahub.com/:path*", permanent: true }],
       }),
 };
 
