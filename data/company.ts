@@ -8,6 +8,8 @@ export const company = {
   shortName: "Flip Media Hub",
   tagline: "From Scrolls to Goals",
   statement: "We Flip Attention into Action",
+  /** Plain-English summary for search engines and AI tools (JSON-LD, llms.txt). */
+  summary: "The Flip Media Hub is an Australian creative and digital marketing agency offering social media marketing, content creation, paid advertising, web design and development, brand strategy, and analytics and optimisation.",
   description:
     "Creative storytelling meets performance-driven strategy to turn passive attention into measurable business growth.",
   footerDescription:
