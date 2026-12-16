@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { company, siteUrl } from "@/data/company";
 import { defaultOgImage } from "@/data/seo";
+import { services } from "@/data/services";
 import { activeSocialLinks } from "@/data/social";
 import type { Service } from "@/types/content";
 
@@ -53,7 +54,7 @@ export function organizationSchema() {
     name: company.name,
     alternateName: company.shortName,
     slogan: company.tagline,
-    description: company.footerDescription,
+    description: company.summary,
     url: absoluteUrl("/"),
     logo: {
       "@type": "ImageObject",
@@ -65,6 +66,9 @@ export function organizationSchema() {
     email: company.email,
     telephone: company.phone.e164,
     areaServed: { "@type": "Country", name: company.country },
+    address: { "@type": "PostalAddress", addressCountry: company.countryCode },
+    knowsAbout: services.map((service) => service.serviceType),
+    hasOfferCatalog: { "@type": "OfferCatalog", name: "Services", itemListElement: services.map((service) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: service.title, description: service.summary, url: absoluteUrl("/services#" + service.slug) } })) },
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "sales",
