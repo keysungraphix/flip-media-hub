@@ -35,6 +35,7 @@ const nextConfig: NextConfig = {
     NEXT_PUBLIC_STATIC_EXPORT: isStaticExport ? "true" : "false",
   },
   experimental: {
+    turbopackPluginRuntimeStrategy: "workerThreads",
     optimizePackageImports: ["lucide-react", "framer-motion", "@react-three/drei"],
   },
   turbopack: {
