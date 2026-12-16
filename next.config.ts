@@ -1,9 +1,42 @@
 import type { NextConfig } from "next";
 
+/**
+ * Two deployment modes:
+ *  - Server mode (default): full Next.js runtime with secure API routes for the
+ *    contact and newsletter forms (Vercel, Netlify, Node hosting, Hostinger Node apps…).
+ *  - Static mode (STATIC_EXPORT=true): plain HTML export in `out/` for static hosts.
+ *    API route files (`*.api.ts`) are excluded and forms post to the external
+ *    endpoints configured in NEXT_PUBLIC_CONTACT_FORM_ENDPOINT / NEXT_PUBLIC_NEWSLETTER_ENDPOINT.
+ */
+const isStaticExport = process.env.STATIC_EXPORT === "true";
+
+const securityHeaders = [
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), browsing-topics=()" },
+];
+
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Cache Components / Partial Prefetching are not supported by static export, and every
+  // route on this site is fully static, so both modes use the classic rendering model.
+  cacheComponents: false,
+  output: isStaticExport ? "export" : undefined,
+  trailingSlash: isStaticExport,
+  // Route handlers live in `route.api.ts` files so the static build can drop them.
+  pageExtensions: isStaticExport ? ["tsx", "ts"] : ["tsx", "ts", "api.ts"],
+  poweredByHeader: false,
+  reactStrictMode: true,
+  images: {
+    unoptimized: isStaticExport,
+    formats: ["image/avif", "image/webp"],
+  },
+  env: {
+    NEXT_PUBLIC_STATIC_EXPORT: isStaticExport ? "true" : "false",
+  },
+  experimental: {
+    optimizePackageImports: ["lucide-react", "framer-motion", "@react-three/drei"],
+  },
   turbopack: {
     rules: {
       "*.css": {
@@ -12,6 +45,13 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  ...(isStaticExport
+    ? {}
+    : {
+        async headers() {
+          return [{ source: "/:path*", headers: securityHeaders }];
+        },
+      }),
 };
 
 export default nextConfig;
